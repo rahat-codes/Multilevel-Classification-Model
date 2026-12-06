@@ -1,36 +1,44 @@
-Multilevel Classification Model
 
-A Deep Learning-based Image Classification System using Convolutional Neural Networks (CNN) and TensorFlow/Keras.
+# Multilevel Classification Model
 
-Overview
+A Deep Learning-based Image Classification System using Convolutional Neural Networks (CNN), TensorFlow, and Keras.
 
-The Multilevel Classification Model is an image classification project that uses a Convolutional Neural Network (CNN) to identify and classify animal images into multiple categories.
+## Overview
 
-The project implements an end-to-end deep learning workflow, including image preprocessing, data augmentation, dataset preparation, CNN model development, model training, and prediction on unseen images.
+The **Multilevel Classification Model** is a deep learning project designed to classify animal images into multiple categories using a Convolutional Neural Network (CNN).
 
-The primary objective is to develop an image classification model capable of automatically recognizing animal categories from input images.
+The project implements a complete image classification pipeline, including image preprocessing, data augmentation, dataset preparation, CNN model development, model training, and prediction on unseen images.
 
-Features
-Image Preprocessing: Resizing images to 128 × 128 pixels and normalizing pixel values.
-Data Augmentation: Generates additional training images using image transformations to increase dataset diversity.
-Dataset Preparation: Organizes images into labeled categories and prepares data for model training.
-CNN Architecture: Implements convolutional and pooling layers for automatic feature extraction.
-Model Training: Trains the CNN using TensorFlow and Keras.
-Model Evaluation: Uses training, validation, and testing datasets to assess model performance.
-Image Prediction: Classifies new images and displays predicted categories with their corresponding probabilities.
-Technologies Used
-Technology	Purpose
-Python	Core programming language
-TensorFlow	Deep learning framework
-Keras	CNN model development
-OpenCV	Image loading and preprocessing
-NumPy	Numerical computation
-Matplotlib	Data visualization
-Scikit-learn	Dataset splitting and preparation
-Jupyter Notebook	Model development and experimentation
-Git & GitHub	Version control and project management
-Project Structure
-text
+The main objective is to build an automated image classification system that can recognize different animal categories from input images.
+
+## Features
+
+- Image preprocessing and resizing (128 × 128 pixels).
+- Image normalization for efficient model training.
+- Data augmentation using Keras ImageDataGenerator.
+- Automated feature extraction using CNN layers.
+- Multiclass classification using Softmax activation.
+- Model training and validation using TensorFlow/Keras.
+- Image prediction with class probabilities.
+- Visualization of prediction results.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| TensorFlow | Deep learning framework |
+| Keras | CNN model development |
+| OpenCV | Image processing |
+| NumPy | Numerical computation |
+| Matplotlib | Data visualization |
+| Scikit-learn | Dataset splitting |
+| Jupyter Notebook | Development environment |
+| Git & GitHub | Version control |
+
+## Project Structure
+
+```text
 Multilevel-Classification-Model/
 │
 ├── origin/                     # Original image dataset
@@ -45,146 +53,158 @@ Multilevel-Classification-Model/
 │
 ├── predict/                    # Images for prediction
 │
-├── model_trained_data.h5       # Saved trained CNN model
+├── model_trained_data.h5       # Trained CNN model
 │
 ├── image_augmentation.ipynb    # Image augmentation
-├── data_preprocessing.ipynb    # Image preprocessing
+├── data_preprocessing.ipynb    # Data preprocessing
 ├── model_training.ipynb        # CNN model training
-├── prediction.ipynb            # Image classification
+├── prediction.ipynb            # Image prediction
 │
-├── requirements.txt            # Project dependencies
+├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
+*Note: Update the filenames and folder structure according to the actual repository contents.*
 
-Note: The directory and notebook names above are illustrative. Adjust them to match the actual files in the repository.
+## Dataset Preparation
 
-Dataset Preparation
+The dataset is organized into separate directories according to their class labels.
 
-The dataset is organized into separate folders based on their corresponding class labels.
+The preprocessing pipeline consists of:
 
-The preprocessing pipeline includes:
+1. Loading images from the original dataset.
+2. Organizing images into their respective class folders.
+3. Converting image formats when necessary.
+4. Resizing images to 128 × 128 pixels.
+5. Normalizing pixel values between 0 and 1.
+6. Applying data augmentation to increase training data diversity.
 
-Loading images from the original dataset.
-Organizing images into their respective class directories.
-Converting unsupported image formats when necessary.
-Resizing images to 128 × 128 pixels.
-Applying pixel normalization.
-Generating additional training images through data augmentation.
-Data Augmentation
+### Data Augmentation
 
-The ImageDataGenerator class from Keras is used to generate augmented images.
+Keras ImageDataGenerator is used to generate additional training images.
 
 The augmentation techniques include:
 
-Height shifting.
-Width shifting.
-Image rescaling.
-Nearest-neighbor filling for newly exposed image regions.
+- Height shifting.
+- Width shifting.
+- Image rescaling.
+- Nearest-neighbor filling.
 
-These transformations help increase training data diversity.
+These transformations help increase the diversity of the training dataset.
 
-CNN Architecture
+## CNN Architecture
 
-The project uses a Sequential Convolutional Neural Network architecture.
+The project uses a Sequential Convolutional Neural Network.
 
-Model Layers
-Layer	Configuration	Purpose
-Conv2D	32 filters, 3 × 3	Initial feature extraction
-MaxPooling2D	2 × 2	Spatial dimension reduction
-Conv2D	64 filters, 3 × 3	Deeper feature extraction
-MaxPooling2D	2 × 2	Feature map reduction
-Dropout	0.25	Regularization
-Flatten	—	Feature vector conversion
-Dense	128 neurons	Feature learning
-Dropout	0.5	Reduce overfitting
-Output Dense	Softmax	Multiclass classification
-Model Configuration
-Optimizer: Adam
-Loss Function: Sparse Categorical Crossentropy
-Evaluation Metric: Accuracy
-Epochs: 20
-Batch Size: 32
-Input Image Size: 128 × 128 × 3
+### Model Architecture
 
-The Softmax activation function produces class probabilities for multiclass classification.
+| Layer | Configuration |
+|---|---|
+| Conv2D | 32 filters, 3 × 3, ReLU |
+| MaxPooling2D | 2 × 2 |
+| Conv2D | 64 filters, 3 × 3, ReLU |
+| MaxPooling2D | 2 × 2 |
+| Dropout | 0.25 |
+| Flatten | Feature vector conversion |
+| Dense | 128 neurons, ReLU |
+| Dropout | 0.5 |
+| Output Layer | Softmax activation |
 
-Model Training
+### Model Configuration
+
+- **Optimizer:** Adam
+- **Loss Function:** Sparse Categorical Crossentropy
+- **Evaluation Metric:** Accuracy
+- **Epochs:** 20
+- **Batch Size:** 32
+- **Input Image Size:** 128 × 128 × 3
+- **Output:** Multiclass classification
+
+## Model Training
 
 The dataset is divided into three subsets:
 
-Dataset	Percentage
-Training	64%
-Validation	16%
-Testing	20%
+| Dataset | Percentage |
+|---|---:|
+| Training | 64% |
+| Validation | 16% |
+| Testing | 20% |
 
-The training dataset is used to optimize model weights, while the validation dataset monitors model performance during training.
+The training dataset is used to train the CNN model.
 
-The testing dataset is reserved for evaluating the trained model on unseen data.
+The validation dataset is used to monitor model performance during training.
 
-Important: For reliable evaluation, the original images should be split before augmentation. Augmentation should be applied only to the training subset to prevent data leakage.
+The testing dataset is reserved for evaluating the final model on unseen images.
 
-Image Prediction
+**Note:** For reliable evaluation, split the original images before augmentation and apply augmentation only to the training set. This prevents data leakage between training and testing datasets.
 
-The trained CNN model can classify new images using the prediction pipeline.
+## Image Prediction
 
-The prediction process includes:
+The trained CNN model is used to classify new images.
 
-Loading the saved CNN model.
-Reading an input image.
-Resizing the image to 128 × 128 pixels.
-Normalizing pixel values.
-Passing the image into the trained model.
-Identifying the class with the highest predicted probability.
-Displaying the predicted category and probability.
+The prediction pipeline includes:
 
-The model uses Softmax probabilities to determine the most likely class.
+1. Loading the saved CNN model.
+2. Reading an input image using OpenCV.
+3. Resizing the image to 128 × 128 pixels.
+4. Normalizing pixel values.
+5. Passing the processed image into the CNN.
+6. Identifying the class with the highest probability.
+7. Displaying the predicted category and probability.
 
-Installation and Setup
-1. Clone the Repository
-bash
+The Softmax activation function generates class probabilities for multiclass classification.
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
 git clone https://github.com/rahat-codes/Multilevel-Classification-Model.git
+```
 
-2. Navigate to the Project Directory
-bash
+### 2. Navigate to the Project Directory
+
+```bash
 cd Multilevel-Classification-Model
+```
 
-3. Create a Virtual Environment (Optional)
-bash
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv venv
-
+```
 
 Activate the environment on Windows:
 
-bash
+```bash
 venv\Scripts\activate
+```
 
-4. Install Dependencies
-bash
+### 4. Install Dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-5. Run the Project
+### 5. Launch Jupyter Notebook
 
-Open Jupyter Notebook:
-
-bash
+```bash
 jupyter notebook
-
+```
 
 Run the notebooks in the following order:
 
-Image augmentation
-Data preprocessing
-CNN model training
-Image prediction
+1. Image Augmentation
+2. Data Preprocessing
+3. CNN Model Training
+4. Image Prediction
 
-Note: The original dataset and trained model may need to be downloaded or prepared separately if they are not included in the repository.
+## Requirements
 
-Requirements
+The project uses the following Python libraries:
 
-Example dependencies:
-
-text
+```text
 tensorflow
 numpy
 opencv-python
@@ -193,26 +213,31 @@ scikit-learn
 pillow
 pillow-avif-plugin
 jupyter
+```
 
-Future Improvements
+## Future Improvements
 
-Potential improvements to the project include:
+- Increase the size and diversity of the dataset.
+- Experiment with deeper CNN architectures.
+- Implement transfer learning using MobileNetV2, ResNet50, or EfficientNet.
+- Apply advanced data augmentation techniques.
+- Implement early stopping and learning rate scheduling.
+- Evaluate performance using confusion matrices, precision, recall, and F1-score.
+- Develop a web-based interface for image classification.
+- Explore real-time image classification.
 
-Increasing the size and diversity of the original dataset.
-Experimenting with deeper CNN architectures.
-Implementing transfer learning using pretrained models such as MobileNetV2, ResNet50, or EfficientNet.
-Applying more advanced data augmentation techniques.
-Implementing early stopping and learning rate scheduling.
-Evaluating performance using confusion matrices, precision, recall, and F1-score.
-Developing a web-based interface for real-time image classification.
-Author
+## Author
 
-Rahat Codes
+**Rahat Codes**
 
-GitHub: @rahat-codes
+GitHub: https://github.com/rahat-codes
 
-License
+## License
 
-This project is intended for educational and research purposes. Add an appropriate open-source license if you intend to distribute or reuse the project publicly.
+This project is developed for educational and research purposes.
+
+An appropriate open-source license can be added for public distribution and reuse.
+
+---
 
 If you find this project useful, consider giving the repository a star!
